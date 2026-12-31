@@ -140,9 +140,9 @@ const translateGlob = (glob: string) => {
     return join('**', glob);
   }
 
-  if (!isGlob(glob) && glob.indexOf('/') === glob.length - 1) {
-    // For patterns that are not globs and contain one slash trailing slash (e.g. `apps/`),
-    // they match directories in any folder.
+  if (!glob.includes('**') && glob.indexOf('/') === glob.length - 1) {
+    // A trailing slash limits a pattern to directories without anchoring it,
+    // including patterns such as `apps/` and `*-fixtures/`.
     return join('**', glob);
   }
 
